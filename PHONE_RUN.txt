@@ -1,0 +1,25 @@
+تشغيل التطبيق على الموبايل
+===========================
+
+1) ارفع مجلد API إلى السيرفر أولاً
+   المسار النهائي يجب أن يكون:
+   https://Rent-ledger.soofra.com/API/index.php?action=session
+   (لازم يرجع JSON)
+
+2) على الكمبيوتر (مرة واحدة):
+   - افتح إعدادات ويندوز → For developers → فعّل Developer Mode
+   - أو شغّل: start ms-settings:developers
+
+3) وصّل جوال أندرويد USB وفعّل USB debugging
+   ثم من مجلد flutter:
+     flutter devices
+     flutter run
+
+4) أو ابنِ APK وثبّته يدويًا:
+     flutter build apk --debug
+   الملف:
+     flutter\build\app\outputs\flutter-apk\app-debug.apk
+   انسخه للجوال وثبّته (اسمح بمصادر غير معروفة).
+
+الدخول:
+  نفس يوزر/باسورد الدفتر على السيرفر (مثل rami)

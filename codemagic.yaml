@@ -1,0 +1,36 @@
+# Build unsigned iOS IPA on Codemagic (no Mac needed).
+# Sideloadly on Windows will re-sign with your Apple ID and install to iPad/iPhone.
+
+workflows:
+  ios_sideload:
+    name: iOS IPA for Sideloadly
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Flutter pub get
+        script: |
+          flutter pub get
+      - name: CocoaPods
+        script: |
+          cd ios
+          pod install
+      - name: Build iOS (no codesign)
+        script: |
+          flutter build ios --release --no-codesign
+      - name: Package IPA for Sideloadly
+        script: |
+          set -e
+          APP="build/ios/iphoneos/Runner.app"
+          test -d "$APP"
+          rm -rf /tmp/Payload RentLedger-sideload.ipa
+          mkdir -p /tmp/Payload
+          cp -R "$APP" /tmp/Payload/
+          cd /tmp
+          zip -r "$CM_BUILD_DIR/RentLedger-sideload.ipa" Payload
+          ls -lh "$CM_BUILD_DIR/RentLedger-sideload.ipa"
+    artifacts:
+      - RentLedger-sideload.ipa
